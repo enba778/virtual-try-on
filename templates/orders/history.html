@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Order History{% endblock %}
+{% block content %}
+<section class="shop-heading"><p class="eyebrow">Purchases</p><h1>Order History</h1></section>
+{% if user_orders %}
+<div class="order-history">
+{% for order in user_orders %}
+<article class="order-row"><div><strong>Order #{{ order.id }}</strong><time>{{ order.created_at.strftime('%d %b %Y') }}</time></div><span class="status-badge {{ order.status }}">{{ order.status }}</span><div><strong>₹{{ "%.0f"|format(order.total_amount) }}</strong><span>{{ counts[order.id] }} item(s)</span></div><a class="button outline" href="{{ url_for('orders.detail', order_id=order.id) }}">View</a></article>
+{% endfor %}
+</div>
+{% else %}<div class="empty-state"><p>You have no orders yet.</p><a class="button primary" href="{{ url_for('products.shop') }}">Start Shopping</a></div>{% endif %}
+{% endblock %}

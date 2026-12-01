@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Shop{% endblock %}
+{% block content %}
+<section class="shop-heading"><p class="eyebrow">The collection</p><h1>Shop</h1></section>
+<div class="shop-layout">
+  <aside class="filter-sidebar" aria-label="Product filters">
+    <label>Search<input id="filter-q" type="search" placeholder="Name or keyword"></label>
+    <label>Category<select id="filter-category"><option value="">All</option><option>Men</option><option>Women</option><option>Traditional</option><option>Casual</option><option>Formal</option></select></label>
+    <label>Gender<select id="filter-gender"><option value="">All</option><option>Men</option><option>Women</option><option>Unisex</option></select></label>
+    <fieldset><legend>Colour</legend>{% for color in available_colors %}<label class="check-label"><input type="checkbox" name="color" value="{{ color.name }}"> <span class="swatch" style="--swatch: {{ color.hex }}"></span>{{ color.name }}</label>{% endfor %}</fieldset>
+    <fieldset><legend>Size</legend><div class="filter-sizes">{% for size in ["S","XS","M","L","XL","XXL"] %}<label class="check-label"><input type="checkbox" name="size" value="{{ size }}">{{ size }}</label>{% endfor %}</div></fieldset>
+    <label>Occasion<select id="filter-occasion"><option value="">All</option><option>Casual</option><option>Office</option><option>Formal</option><option>Wedding</option><option>Party</option></select></label>
+    <label>Minimum price<input id="filter-min" type="number" min="0" placeholder="0"></label>
+    <label>Maximum price<input id="filter-max" type="number" min="0" placeholder="5000"></label>
+  </aside>
+  <section class="catalogue">
+    <div class="catalogue-toolbar"><p id="product-count">Showing 0 products</p><label>Sort<select id="sort-products"><option value="newest">Newest</option><option value="price_asc">Price low-high</option><option value="price_desc">Price high-low</option></select></label></div>
+    <div id="shop-product-grid" class="product-grid"></div>
+    <button id="load-more" class="button outline" type="button" hidden>Load more</button>
+  </section>
+</div>
+{% endblock %}

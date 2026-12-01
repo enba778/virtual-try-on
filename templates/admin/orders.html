@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Admin Orders{% endblock %}
+{% block content %}
+<section class="shop-heading"><p class="eyebrow">Administration</p><h1>Orders</h1></section>
+<form method="get" class="admin-filter"><label>Status<select name="status"><option value="">All</option>{% for value in ['pending','confirmed','shipped','delivered','cancelled'] %}<option value="{{ value }}" {% if status==value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select></label><button class="button outline" type="submit">Filter</button></form>
+<div class="admin-order-table"><div class="admin-order-head"><strong>Order</strong><strong>Customer</strong><strong>Status</strong><strong>Total</strong><strong>Date</strong></div>{% for order in pagination.items %}<article class="admin-order-row"><a href="{{ url_for('admin.order_detail', order_id=order.id) }}">#{{ order.id }}</a><span>{{ order.shipping_name }}</span><form method="post" action="{{ url_for('admin.update_status', order_id=order.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><select name="status">{% for value in ['pending','confirmed','shipped','delivered','cancelled'] %}<option value="{{ value }}" {% if order.status==value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select><button type="submit">Update</button></form><strong>₹{{ "%.0f"|format(order.total_amount) }}</strong><time>{{ order.created_at.strftime('%d %b %Y') }}</time></article>{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Admin Order #{{ order.id }}{% endblock %}
+{% block content %}
+<section class="shop-heading"><h1>Order #{{ order.id }}</h1><span class="status-badge {{ order.status }}">{{ order.status }}</span></section>
+<p><strong>Customer:</strong> {{ user.name if user else 'Unknown' }}</p><p><strong>Shipping:</strong> {{ order.shipping_name }}, {{ order.shipping_address }}, {{ order.shipping_city }}, {{ order.shipping_state }} {{ order.shipping_pincode }}, {{ order.shipping_phone }}</p>
+<div class="order-items">{% for item in items %}{% set product=namespace(value=none) %}<article class="order-item"><div><h3>Product #{{ item.product_id }}</h3><p>{{ item.color }} · {{ item.size }} · Qty {{ item.quantity }}</p></div><strong>₹{{ "%.0f"|format(item.total_price) }}</strong></article>{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order.id }}{% endblock %}
+{% block content %}
+<section class="shop-heading"><p class="eyebrow">Order details</p><h1>Order #{{ order.id }}</h1><span class="status-badge {{ order.status }}">{{ order.status }}</span></section>
+<div class="order-detail-grid"><section><h2>Shipping</h2><p>{{ order.shipping_name }}<br>{{ order.shipping_address }}<br>{{ order.shipping_city }}, {{ order.shipping_state }} {{ order.shipping_pincode }}<br>{{ order.shipping_phone }}</p></section><section><h2>Payment</h2><p>{{ order.payment_method|upper }} · {{ order.payment_status }}</p></section></div>
+<div class="order-items">{% for row in rows %}{% set item=row.item %}{% set product=row.product %}{% set primary=product.images[0] if product.images else none %}<article class="order-item"><div class="order-item-image">{% if primary %}<img src="{{ url_for('static', filename=primary.path) }}" alt="{{ product.name }}">{% endif %}</div><div><h3>{{ product.name }}</h3><p>{{ item.color }} · {{ item.size }} · Qty {{ item.quantity }}</p></div><strong>₹{{ "%.0f"|format(item.total_price) }}</strong></article>{% endfor %}</div>
+<p class="order-total">Total: ₹{{ "%.0f"|format(order.total_amount) }}</p>
+{% if order.status in ['pending','confirmed'] %}<button class="button outline cancel-order" type="button" data-order-id="{{ order.id }}">Cancel Order</button>{% endif %}
+{% endblock %}

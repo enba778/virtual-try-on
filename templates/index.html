@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}VirtualTryOn - Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">A smarter way to shop</p>
+  <h1>Wear It Before You Buy It</h1>
+  <p>AI-powered virtual try-on for smarter fashion choices</p>
+  <a class="button primary" href="{{ url_for('products.shop') }}">Try It Now</a>
+</section>
+
+<section class="section">
+  <div class="section-heading"><p class="eyebrow">Explore</p><h2>Featured Categories</h2></div>
+  <div class="category-grid">
+    <a class="category-card" href="{{ url_for('products.shop', category='Men') }}"><span>Men</span></a>
+    <a class="category-card" href="{{ url_for('products.shop', category='Women') }}"><span>Women</span></a>
+    <a class="category-card" href="{{ url_for('products.shop', category='Traditional') }}"><span>Traditional</span></a>
+    <a class="category-card" href="{{ url_for('products.shop', category='Casual') }}"><span>Casual</span></a>
+    <a class="category-card" href="{{ url_for('products.shop', category='Formal') }}"><span>Formal</span></a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading"><p class="eyebrow">Selected for you</p><h2>Featured Products</h2></div>
+  <div class="product-grid">
+    {% for product in featured_products %}
+      {% set primary = product.images[0] if product.images else none %}
+      <article class="product-card">
+        <a class="product-image" href="{{ url_for('products.product_detail', product_id=product.id) }}">
+          {% if primary %}<img src="{{ url_for('static', filename=primary.path) }}" alt="{{ product.name }}">{% else %}<div class="placeholder-image">{{ product.name }}</div>{% endif %}
+        </a>
+        <div class="product-info">
+          <p class="product-category">{{ product.category }} · {{ product.gender }}</p>
+          <h3><a href="{{ url_for('products.product_detail', product_id=product.id) }}">{{ product.name }}</a></h3>
+          <p class="price">₹{{ "%.0f"|format(product.price) }}</p>
+          <div class="swatches">{% for color in product.colors[:4] %}<span class="swatch" style="--swatch: {{ color.hex_code }}" title="{{ color.color_name }}"></span>{% endfor %}</div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<footer><strong>VirtualTryOn</strong><span>Research Methodology Project</span></footer>
+{% endblock %}

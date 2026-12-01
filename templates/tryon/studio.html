@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Try-On Studio{% endblock %}
+{% block content %}
+<section class="studio-heading">
+  <p class="eyebrow">Virtual analysis</p>
+  <h1>Try-On Studio</h1>
+  <p>Local prototype analysis — not generative AI or a photorealistic try-on.</p>
+</section>
+<div class="studio-layout">
+  <div class="studio-tabs" role="tablist">
+    <button class="studio-tab active" type="button" data-mode="user_photo">My Photo</button>
+    <button class="studio-tab" type="button" data-mode="clothing_photo">Clothing Photo</button>
+  </div>
+  <form id="tryon-form" class="tryon-form" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="mode" id="tryon-mode" value="user_photo">
+    <div class="mode-panel" data-panel="user_photo">
+      <label class="drop-zone" id="user-drop">
+        <span>Drop or choose a user photo</span>
+        <input type="file" name="user_photo" id="user-photo" accept="image/png,image/jpeg">
+        <img id="user-preview" class="upload-preview" alt="User photo preview" hidden>
+      </label>
+      <label>Product<select name="product_id" required><option value="">Select a product</option>{% for product in products %}<option value="{{ product.id }}">{{ product.name }} — ₹{{ product.price|round|int }}</option>{% endfor %}</select></label>
+      <label>Size<select name="user_size" required><option value="">Select size</option>{% for size in ["XS","S","M","L","XL","XXL"] %}<option>{{ size }}</option>{% endfor %}</select></label>
+      <label>Color preference<input name="user_color_preference" placeholder="For example, navy"></label>
+    </div>
+    <div class="mode-panel" data-panel="clothing_photo" hidden>
+      <label class="drop-zone" id="clothing-drop">
+        <span>Drop or choose a clothing photo</span>
+        <input type="file" name="clothing_photo" id="clothing-photo" accept="image/png,image/jpeg">
+        <img id="clothing-preview" class="upload-preview" alt="Clothing photo preview" hidden>
+      </label>
+    </div>
+    <button class="button primary" type="submit">Analyze</button>
+  </form>
+  <div id="loading-overlay" class="loading-overlay" hidden><div class="spinner"></div><p>Analyzing locally...</p></div>
+</div>
+<section id="tryon-result" class="tryon-result" hidden>
+  <div id="tryon-result-content"></div>
+</section>
+{% endblock %}

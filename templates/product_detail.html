@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<section class="detail-layout">
+  <div>
+    {% set primary = product.images[0] if product.images else none %}
+    <div class="detail-image" id="detail-image" {% if primary %}style="background-image: url('{{ url_for('static', filename=primary.path) }}')"{% else %}style="background: {{ product.colors[0].hex_code if product.colors else '#d8d8d8' }}"{% endif %}>{% if not primary %}<span>{{ product.name }}</span>{% endif %}</div>
+    <div class="detail-colors">{% for color in product.colors %}<button class="swatch-button" type="button" data-color="{{ color.color_name }}" data-hex="{{ color.hex_code }}" title="{{ color.color_name }}"><span class="swatch" style="--swatch: {{ color.hex_code }}"></span></button>{% endfor %}</div>
+  </div>
+  <div class="detail-info">
+    <p class="eyebrow">{{ product.category }} · {{ product.gender }}</p>
+    <h1>{{ product.name }}</h1><p class="detail-price">₹{{ "%.0f"|format(product.price) }}</p><p>{{ product.description }}</p>
+    <dl class="product-facts">
+      <div><dt>Fabric</dt><dd>{{ product.fabric }}</dd></div><div><dt>Material</dt><dd>{{ product.material_composition }}</dd></div>
+      <div><dt>Texture</dt><dd>{{ product.texture }}</dd></div><div><dt>Stretch</dt><dd>{{ product.stretch }}</dd></div>
+      <div><dt>Transparency</dt><dd>{{ product.transparency }}</dd></div><div><dt>Care</dt><dd>{{ product.care_instructions }}</dd></div>
+      <div><dt>Occasion</dt><dd>{{ product.occasion_tags }}</dd></div><div><dt>Style / Fit</dt><dd>{{ product.style }} / {{ product.fit_type }}</dd></div>
+    </dl>
+    <h2>Select size</h2>
+    <div class="size-buttons">{% for size in product.sizes|sort(attribute='size_label') %}<button class="size-button{% if size.stock_qty == 0 %} out-of-stock{% endif %}" type="button" data-size="{{ size.size_label }}" {% if size.stock_qty == 0 %}disabled{% endif %}>{{ size.size_label }}{% if size.stock_qty == 0 %}<small>Out of Stock</small>{% endif %}</button>{% endfor %}</div>
+    <div class="detail-actions">
+      <a class="button primary" href="/tryon/studio?product_id={{ product.id }}">Virtual Try-On</a>
+      <button class="button outline wishlist-heart" type="button" data-product-id="{{ product.id }}">♡ Add to Wishlist</button>
+      <button class="button primary add-to-cart" type="button" data-product-id="{{ product.id }}">Add to Cart</button>
+    </div>
+  </div>
+</section>
+<section class="section" id="reviews-section" data-product-id="{{ product.id }}">
+  <h2>Customer Reviews</h2>
+  <p id="review-average">Loading reviews...</p>
+  <div id="review-list"></div>
+  {% if current_user.is_authenticated %}
+  <form id="review-form" class="review-form">
+    <label>Rating
+      <div id="star-selector" class="star-selector" aria-label="Rating">
+        {% for star in range(1,6) %}<button type="button" data-rating="{{ star }}">☆</button>{% endfor %}
+      </div>
+      <input id="review-rating" name="rating" type="hidden" required>
+    </label>
+    <label>Title<input name="title" maxlength="120" required></label>
+    <label>Review<textarea name="body" required></textarea></label>
+    <button class="button primary" type="submit">Submit Review</button>
+  </form>
+  {% else %}
+  <p><a class="button outline" href="{{ url_for('auth.login') }}">Login to write a review</a></p>
+  {% endif %}
+</section>
+<section class="section">
+  <div class="section-heading"><p class="eyebrow">Similar styles</p><h2>You might also like</h2></div>
+  <div class="product-grid">{% for item in related %}{% set primary = item.images[0] if item.images else none %}<article class="product-card"><a class="product-image" href="{{ url_for('products.product_detail', product_id=item.id) }}">{% if primary %}<img src="{{ url_for('static', filename=primary.path) }}" alt="{{ item.name }}">{% else %}<div class="placeholder-image">{{ item.name }}</div>{% endif %}</a><div class="product-info"><p class="product-category">{{ item.category }}</p><h3><a href="{{ url_for('products.product_detail', product_id=item.id) }}">{{ item.name }}</a></h3><p class="price">₹{{ "%.0f"|format(item.price) }}</p></div></article>{% endfor %}</div>
+</section>
+{% endblock %}

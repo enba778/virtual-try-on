@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<section class="shop-heading"><p class="eyebrow">Secure checkout</p><h1>Checkout</h1></section>
+<div class="checkout-layout">
+  <form id="checkout-form" class="checkout-form" method="post" action="{{ url_for('orders.place') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Full name<input name="shipping_name" required></label>
+    <label>Address<textarea name="shipping_address" required></textarea></label>
+    <div class="checkout-grid"><label>City<input name="shipping_city" required></label><label>State<input name="shipping_state" required></label></div>
+    <div class="checkout-grid"><label>Pincode<input name="shipping_pincode" required></label><label>Phone<input name="shipping_phone" required></label></div>
+    <fieldset class="payment-options"><legend>Payment Method</legend><label><input type="radio" name="payment_method" value="cod" checked> Cash on Delivery</label><label><input type="radio" name="payment_method" value="online"> Online Payment (simulated)</label></fieldset>
+    <label>Notes<textarea name="notes"></textarea></label>
+    <button class="button primary" type="submit">Place Order</button>
+  </form>
+  <aside class="cart-summary"><h2>Order Summary</h2>{% for row in rows %}{% set item=row.item %}{% set product=row.product %}<p><span>{{ product.name }} × {{ item.quantity }}</span><strong>₹{{ "%.0f"|format(product.price * item.quantity) }}</strong></p>{% endfor %}<p><span>Total</span><strong>₹{{ "%.0f"|format(subtotal) }}</strong></p></aside>
+</div>
+{% endblock %}

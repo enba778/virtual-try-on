@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Try-On History{% endblock %}
+{% block content %}
+<section class="shop-heading"><p class="eyebrow">Past analyses</p><h1>Try-On History</h1></section>
+<div class="history-list">
+  {% for card in session_cards %}
+  {% set session = card.session %}{% set product = card.product %}
+  <article class="history-card">
+    <div><strong>{{ session.mode.replace('_', ' ').title() }}</strong>{% if product %}<span>{{ product.name }}</span>{% endif %}<time>{{ session.created_at.strftime('%d %b %Y, %H:%M') }}</time></div>
+    <div><span>Overall</span><strong>{{ "%.1f"|format(session.overall_match_score or 0) }}%</strong></div>
+    <a class="button outline" href="{{ url_for('tryon.result', session_id=session.id) }}">View result</a>
+  </article>
+  {% else %}
+  <p>No try-on sessions yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

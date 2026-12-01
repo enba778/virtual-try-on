@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Fashion Assistant{% endblock %}
+{% block content %}
+<section class="assistant-heading"><p class="eyebrow">Rule-based assistant</p><h1>Fashion Assistant</h1><p>No external AI service is connected.</p></section>
+<div class="assistant-layout">
+  <form id="assistant-form" class="assistant-form">
+    <label>Occasion<select name="occasion"><option value="">Any</option><option>College</option><option>Office</option><option>Casual outing</option><option>Wedding</option><option>Party</option><option>Formal</option></select></label>
+    <label>Gender<select name="gender"><option value="">Any</option><option value="men">Men</option><option value="women">Women</option><option value="unisex">Unisex</option></select></label>
+    <label>Color preference<input name="color_preference" placeholder="navy, cream, black"></label>
+    <label>Size<select name="size"><option value="">Any</option>{% for size in ["XS","S","M","L","XL","XXL"] %}<option>{{ size }}</option>{% endfor %}</select></label>
+    <label>Minimum budget<input type="number" name="budget_min" min="0" step="100"></label>
+    <label>Maximum budget<input type="number" name="budget_max" min="0" step="100"></label>
+    <button class="button primary" type="submit">Get Recommendations</button>
+  </form>
+  <section class="assistant-results"><h2>Recommended for you</h2><div id="assistant-results-grid" class="product-grid"><p>Choose preferences to see recommendations.</p></div></section>
+</div>
+{% endblock %}

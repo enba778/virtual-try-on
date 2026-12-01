@@ -1,0 +1,16 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+instance/*.db
+instance/*.sqlite
+*.log
+uploads/tryon/test_*
+uploads/tryon/*.jpg
+uploads/tryon/*.jpeg
+uploads/tryon/*.png
+uploads/*
+!uploads/.gitkeep
+outputs/*
+!outputs/.gitkeep

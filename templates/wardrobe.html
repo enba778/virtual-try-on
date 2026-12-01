@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Wardrobe{% endblock %}
+{% block content %}
+<section class="shop-heading"><p class="eyebrow">Saved looks</p><h1>Wardrobe</h1></section>
+<div class="wardrobe-grid">
+  {% for card in item_cards %}
+  {% set item = card.item %}{% set product = card.product %}
+  <article class="wardrobe-card" data-item-id="{{ item.id }}">
+    {% if product %}{% set primary = product.images[0] if product.images else none %}<a class="product-image" href="{{ url_for('products.product_detail', product_id=product.id) }}">{% if primary %}<img src="{{ url_for('static', filename=primary.path) }}" alt="{{ product.name }}">{% else %}<div class="placeholder-image">{{ product.name }}</div>{% endif %}</a>{% endif %}
+    <div class="product-info">
+      <h3>{{ product.name if product else 'Saved product' }}</h3>
+      <p>Fit {{ "%.1f"|format(item.fit_score or 0) }} · Color {{ "%.1f"|format(item.color_match_score or 0) }} · Overall {{ "%.1f"|format(item.overall_match_score or 0) }}</p>
+      <time>Saved {{ item.saved_at.strftime('%d %b %Y') }}</time>
+      <button class="button outline wardrobe-remove" type="button" data-item-id="{{ item.id }}">Remove</button>
+    </div>
+  </article>
+  {% else %}
+  <p>Your wardrobe is empty.</p>
+  {% endfor %}
+</div>
+{% endblock %}

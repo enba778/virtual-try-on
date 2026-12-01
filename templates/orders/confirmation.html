@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Order Confirmation{% endblock %}
+{% block content %}
+<section class="confirmation-card"><p class="eyebrow">Order placed</p><h1>Thank you for your order</h1><p>Order #{{ order.id }}</p>
+<p><strong>Status:</strong> {{ order.status }} · <strong>Payment:</strong> {{ order.payment_status }}</p>
+<div class="confirmation-items">{% for row in rows %}{% set item=row.item %}{% set product=row.product %}<p><span>{{ product.name }} · {{ item.color }} · {{ item.size }} × {{ item.quantity }}</span><strong>₹{{ "%.0f"|format(item.total_price) }}</strong></p>{% endfor %}</div>
+<p><strong>Total:</strong> ₹{{ "%.0f"|format(order.total_amount) }}</p><p>{{ order.shipping_name }}<br>{{ order.shipping_address }}<br>{{ order.shipping_city }}, {{ order.shipping_state }} {{ order.shipping_pincode }}</p>
+<div class="detail-actions"><a class="button primary" href="{{ url_for('products.shop') }}">Continue Shopping</a><a class="button outline" href="{{ url_for('orders.history') }}">View Orders</a></div></section>
+{% endblock %}

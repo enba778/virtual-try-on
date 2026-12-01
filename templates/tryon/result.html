@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Try-On Result{% endblock %}
+{% block content %}
+<section class="result-layout">
+  {% if product %}
+  <div class="result-product">
+    {% set primary = product.images[0] if product.images else none %}
+    {% if primary %}<img src="{{ url_for('static', filename=primary.path) }}" alt="{{ product.name }}">{% else %}<div class="placeholder-image">{{ product.name }}</div>{% endif %}
+  </div>
+  {% endif %}
+  <div class="result-card">
+    <p class="eyebrow">Analysis complete</p>
+    <h1>{% if product %}{{ product.name }}{% else %}Clothing Match Result{% endif %}</h1>
+    <div class="score-row"><span>Fit Score</span><strong>{{ "%.1f"|format(session.fit_score or 0) }}</strong></div>
+    <div class="progress"><div data-score="{{ session.fit_score or 0 }}"></div></div>
+    <div class="score-row"><span>Color Match</span><strong>{{ "%.1f"|format(session.color_match_score or 0) }}</strong></div>
+    <div class="progress"><div data-score="{{ session.color_match_score or 0 }}"></div></div>
+    <div class="score-row"><span>Overall Match</span><strong>{{ "%.1f"|format(session.overall_match_score or 0) }}</strong></div>
+    <div class="progress"><div data-score="{{ session.overall_match_score or 0 }}"></div></div>
+    {% if session.notes %}<ul class="recommendations">{% for line in session.notes.split('\n') %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
+    {% if product %}<button class="button primary save-wardrobe" type="button" data-session-id="{{ session.id }}" data-product-id="{{ product.id }}">Save to Wardrobe</button>{% endif %}
+    <a class="button outline" href="{{ url_for('tryon.studio') }}">Try Another</a>
+  </div>
+</section>
+{% if similar %}
+<section class="section"><h2>Similar Products</h2><div class="product-grid">{% for item in similar %}{% set primary = item.images[0] if item.images else none %}<article class="product-card"><a class="product-image" href="{{ url_for('products.product_detail', product_id=item.id) }}">{% if primary %}<img src="{{ url_for('static', filename=primary.path) }}" alt="{{ item.name }}">{% else %}<div class="placeholder-image">{{ item.name }}</div>{% endif %}</a><div class="product-info"><h3><a href="{{ url_for('products.product_detail', product_id=item.id) }}">{{ item.name }}</a></h3><p class="price">₹{{ "%.0f"|format(item.price) }}</p></div></article>{% endfor %}</div></section>
+{% endif %}
+{% endblock %}

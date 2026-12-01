@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{% block title %}VirtualTryOn{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="{{ url_for('products.index') }}">Virtual<span>TryOn</span></a>
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="{{ url_for('products.index') }}">Home</a>
+      <a href="{{ url_for('products.shop') }}">Shop</a>
+      <a href="{{ url_for('tryon.studio') }}">Try-On Studio</a>
+      {% if current_user.is_authenticated %}<a href="{{ url_for('wardrobe.index') }}">Wardrobe</a>{% else %}<a href="{{ url_for('auth.login', next='/wardrobe') }}">Wardrobe</a>{% endif %}
+      {% if current_user.is_authenticated %}<a href="{{ url_for('products.wishlist') }}">Wishlist</a>{% else %}<a href="{{ url_for('auth.login', next='/wishlist') }}">Wishlist</a>{% endif %}
+      <a href="{{ url_for('assistant.index') }}">AI Assistant</a>
+      {% if current_user.is_authenticated %}<a class="cart-link" href="{{ url_for('cart.index') }}">Cart <span id="cart-count" class="cart-count">0</span></a>{% endif %}
+    </nav>
+    <div class="nav-account">
+      {% if current_user.is_authenticated %}
+        <a href="{{ url_for('auth.profile') }}">{{ current_user.name }}</a>
+        <a href="{{ url_for('auth.logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('auth.login') }}">Login</a>
+        <a class="button small primary" href="{{ url_for('auth.register') }}">Register</a>
+      {% endif %}
+    </div>
+  </header>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}<div class="flash-messages" role="alert">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}
+  {% endwith %}
+  <main class="container">{% block content %}{% endblock %}</main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/tryon.js') }}"></script>
+</body>
+</html>

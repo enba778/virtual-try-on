@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<h1>Register</h1>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Name<input type="text" name="name" value="{{ values.name }}" required></label>
+  <label>Email<input type="email" name="email" value="{{ values.email }}" required></label>
+  <label>Password<input type="password" name="password" minlength="8" required></label>
+  <label>Confirm password<input type="password" name="confirm_password" minlength="8" required></label>
+  <label>
+    <input type="checkbox" name="research_consent" value="yes" required>
+    I agree to take part in this research study (anonymous usage data only)
+  </label>
+  <button type="submit">Register</button>
+</form>
+{% endblock %}

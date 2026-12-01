@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Wishlist{% endblock %}
+{% block content %}
+<section class="shop-heading"><p class="eyebrow">Saved for later</p><h1>Wishlist</h1></section>
+<div class="product-grid">
+  {% for product in wishlist_products %}{% set primary = product.images[0] if product.images else none %}<article class="product-card" data-wishlist-product="{{ product.id }}"><a class="product-image" href="{{ url_for('products.product_detail', product_id=product.id) }}">{% if primary %}<img src="{{ url_for('static', filename=primary.path) }}" alt="{{ product.name }}">{% else %}<div class="placeholder-image">{{ product.name }}</div>{% endif %}</a><div class="product-info"><p class="product-category">{{ product.category }}</p><h3><a href="{{ url_for('products.product_detail', product_id=product.id) }}">{{ product.name }}</a></h3><p class="price">₹{{ "%.0f"|format(product.price) }}</p><button class="button outline wishlist-remove" type="button" data-product-id="{{ product.id }}">Remove</button></div></article>{% else %}<p>Your wishlist is empty.</p>{% endfor %}
+</div>
+{% endblock %}

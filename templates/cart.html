@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Cart{% endblock %}
+{% block content %}
+<section class="shop-heading"><p class="eyebrow">Your selection</p><h1>Shopping Cart</h1></section>
+{% if rows %}
+<div class="cart-layout">
+  <div class="cart-items">
+    {% for row in rows %}{% set item=row.item %}{% set product=row.product %}{% set primary=product.images[0] if product.images else none %}
+    <article class="cart-row" data-cart-id="{{ item.id }}">
+      <a class="cart-image" href="{{ url_for('products.product_detail', product_id=product.id) }}">{% if primary %}<img src="{{ url_for('static', filename=primary.path) }}" alt="{{ product.name }}">{% else %}<div class="placeholder-image">{{ product.name }}</div>{% endif %}</a>
+      <div><h3>{{ product.name }}</h3><p>Color: {{ item.color }} · Size: {{ item.size }}</p><p class="price">₹{{ "%.0f"|format(product.price) }}</p></div>
+      <div class="quantity-control"><button type="button" data-action="minus">−</button><input type="number" min="0" value="{{ item.quantity }}" aria-label="Quantity"><button type="button" data-action="plus">+</button></div>
+      <strong class="cart-line-total">₹{{ "%.0f"|format(product.price * item.quantity) }}</strong>
+      <button class="button outline cart-remove" type="button">Remove</button>
+    </article>
+    {% endfor %}
+  </div>
+  <aside class="cart-summary"><h2>Order Summary</h2><p><span>Items</span><strong id="cart-item-count">{{ item_count }}</strong></p><p><span>Subtotal</span><strong id="cart-subtotal">₹{{ "%.0f"|format(subtotal) }}</strong></p><a class="button primary" href="{{ url_for('orders.checkout') }}">Proceed to Checkout</a><a class="button outline" href="{{ url_for('products.shop') }}">Continue Shopping</a></aside>
+</div>
+{% else %}
+<div class="empty-state"><h2>Your cart is empty</h2><a class="button primary" href="{{ url_for('products.shop') }}">Continue Shopping</a></div>
+{% endif %}
+{% endblock %}
